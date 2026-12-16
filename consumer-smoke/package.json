@@ -7,6 +7,6 @@
     "start": "node serve.mjs"
   },
   "dependencies": {
-    "@luongducquyen/blozet-live-sdk": "0.5.40"
+    "@blozet/blozet-browser-sdk": "1.0.0"
   }
 }

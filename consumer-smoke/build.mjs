@@ -2,8 +2,8 @@ import { createHash } from 'node:crypto';
 import { cp, mkdir, readFile, rm } from 'node:fs/promises';
 import { join } from 'node:path';
 
-const name = '@luongducquyen/blozet-live-sdk';
-const expected = '0.5.40';
+const name = '@blozet/blozet-browser-sdk';
+const expected = '1.0.0';
 const sdk = join('node_modules', name);
 const manifest = JSON.parse(await readFile(join(sdk, 'dist/manifest.json')));
 const pkg = JSON.parse(await readFile(join(sdk, 'package.json')));

@@ -5,7 +5,6 @@ on:
 
 permissions:
   contents: read
-  packages: read
 
 jobs:
   verify:
@@ -30,9 +29,8 @@ jobs:
           done
       - name: Install and build Browser sample
         working-directory: consumer-smoke
-        env:
-          NODE_AUTH_TOKEN: ${{ github.token }}
         run: |
-          npm install --ignore-scripts --no-audit --no-fund --cache "$RUNNER_TEMP/browser-npm"
+          unset NODE_AUTH_TOKEN NPM_TOKEN GH_TOKEN GITHUB_TOKEN
+          npm install --registry=https://registry.npmjs.org/ --userconfig=/dev/null --globalconfig=/dev/null --ignore-scripts --no-audit --no-fund --cache "$RUNNER_TEMP/browser-npm"
           node --check app.mjs
           npm run build
