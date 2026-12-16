@@ -27,6 +27,17 @@ jobs:
             echo "$repo HTTP $status"
             if [ "$repo" = blozet-browser-sdk ]; then test "$status" = 200; else test "$status" = 404; fi
           done
+      - name: Verify public release archive
+        run: |
+          archive="$RUNNER_TEMP/browser-sdk.tgz"
+          registry=https://registry.npmjs.org
+          curl --fail --silent --show-error "$registry/@blozet%2fblozet-browser-sdk/latest" |
+            node -e 'const m = JSON.parse(require("node:fs").readFileSync(0)); if (m.version !== "1.0.1") process.exit(1); console.log("npm latest:", m.version)'
+          curl --fail --silent --show-error "$registry/@blozet/blozet-browser-sdk/-/blozet-browser-sdk-1.0.1.tgz" -o "$archive"
+          echo "42f14c355d48d80d8f4aae83c5e074c588aff3c984520659673227009aa81d96  $archive" | sha256sum -c
+          tar -tzf "$archive" | awk '$0 !~ /^package\/(dist\/.+|package\.json|README\.md)$/ {bad=1} END {exit bad || NR!=41}'
+          tar -xOzf "$archive" package/README.md | grep -Fx '## Install and copy assets'
+          echo 'Verified 41 files: dist/, package.json and README.md only'
       - name: Install and build Browser sample
         working-directory: consumer-smoke
         run: |

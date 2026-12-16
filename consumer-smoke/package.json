@@ -7,6 +7,6 @@
     "start": "node serve.mjs"
   },
   "dependencies": {
-    "@blozet/blozet-browser-sdk": "1.0.0"
+    "@blozet/blozet-browser-sdk": "1.0.1"
   }
 }
