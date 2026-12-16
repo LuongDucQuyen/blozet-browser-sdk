@@ -1,0 +1,39 @@
+name: Verify Browser SDK distribution
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version: '22.22.1'
+      - name: Check repository isolation
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test -z "$(git status --porcelain)"
+          echo "Clean checkout: $(git rev-parse HEAD)"
+          for repo in blozet-browser-sdk Blast-live-sdk; do
+            status=$(curl --silent --show-error --output /dev/null --write-out '%{http_code}' --header "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/LuongDucQuyen/$repo")
+            echo "$repo HTTP $status"
+            if [ "$repo" = blozet-browser-sdk ]; then test "$status" = 200; else test "$status" = 404; fi
+          done
+      - name: Install exact stable package
+        env:
+          NODE_AUTH_TOKEN: ${{ github.token }}
+        run: |
+          cd "$(mktemp -d)"
+          printf '%s\n' '@luongducquyen:registry=https://npm.pkg.github.com/' '//npm.pkg.github.com/:_authToken=${NODE_AUTH_TOKEN}' > .npmrc
+          npm init -y >/dev/null
+          npm install --ignore-scripts --no-audit --no-fund --save-exact --prefer-online --cache ./npm-cache @luongducquyen/blozet-live-sdk@0.5.40
+          node -e 'const p = require("./node_modules/@luongducquyen/blozet-live-sdk/package.json"); if (p.version !== "0.5.40") process.exit(1); console.log(p.name + "@" + p.version)'
