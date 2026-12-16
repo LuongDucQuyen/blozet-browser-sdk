@@ -1,0 +1,6 @@
+Run: https://github.com/LuongDucQuyen/blozet-browser-sdk/actions/runs/49743048307
+Registry metadata: latest=1.0.0; integrity matches packaged tarball.
+Anonymous tarball GET: HTTP 404. Build blocked at npm install.
+
+verify	Check repository isolation	2026-12-16T07:22:06.9793977Z Clean checkout: 658d4c01893b6c7b2da5269d10adcdd0c7fac4ab
+verify	Install and build Browser sample	2026-12-16T07:22:08.4500850Z npm error 404 Not Found - GET https://registry.npmjs.org/@blozet/blozet-browser-sdk/-/blozet-browser-sdk-1.0.0.tgz - Not found
