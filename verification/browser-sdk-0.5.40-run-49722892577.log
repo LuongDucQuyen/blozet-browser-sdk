@@ -1,0 +1,10 @@
+Run: https://github.com/LuongDucQuyen/blozet-browser-sdk/actions/runs/49722892577
+Result: PASS
+Manage Actions access: blozet-browser-sdk -> Read
+Workflow permissions: contents: read, packages: read
+The same repository GITHUB_TOKEN was used for both repository reads and npm install.
+
+verify	Check repository isolation	2026-12-16T05:01:22.3792058Z Clean checkout: 2143accbdacab4d583d043d494bd3bb9dfd81e08
+verify	Check repository isolation	2026-12-16T05:01:22.7711359Z blozet-browser-sdk HTTP 200
+verify	Check repository isolation	2026-12-16T05:01:22.9977354Z Blast-live-sdk HTTP 404
+verify	Install exact stable package	2026-12-16T05:01:26.0532794Z @luongducquyen/blozet-live-sdk@0.5.40

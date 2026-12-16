@@ -25,3 +25,15 @@ BE của app cấp SDK JWT cho publisher và viewer. Publisher truyền JWT qua 
 
 - **0.5.40** · Bản stable đã publish và cài kiểm chứng từ GitHub Packages. Bundle chỉ đổi chuỗi version so với 0.5.39. [Bằng chứng phát hành](https://github.com/LuongDucQuyen/Blast-live-sdk/actions/runs/49702119248)
 - **0.5.39** · Giữ playlist HLS trên OPFS để retry bước chốt. SDK dọn dữ liệu local sau khi server xác nhận `ready`. [Bằng chứng phát hành](https://github.com/LuongDucQuyen/Blast-live-sdk/actions/runs/49492788503)
+
+## Nghiệm thu phân phối 0.5.40
+
+Repo `blozet-browser-sdk` có role **Read** trong **Manage Actions access** của
+package `@luongducquyen/blozet-live-sdk`. Workflow dùng `contents: read` và
+`packages: read`.
+
+Run **49722892577 PASS** từ checkout sạch `2143acc`. Cùng một `GITHUB_TOKEN`
+cài được stable `0.5.40`, nhận HTTP `200` khi đọc repo phân phối và HTTP
+`404` khi đọc repo source `Blast-live-sdk`.
+
+[Log nghiệm thu](verification/browser-sdk-0.5.40-run-49722892577.log) · [GitHub Actions](https://github.com/LuongDucQuyen/blozet-browser-sdk/actions/runs/49722892577)
