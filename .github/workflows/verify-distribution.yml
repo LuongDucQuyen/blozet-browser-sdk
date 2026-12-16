@@ -31,6 +31,7 @@ jobs:
         working-directory: consumer-smoke
         run: |
           unset NODE_AUTH_TOKEN NPM_TOKEN GH_TOKEN GITHUB_TOKEN
-          npm install --registry=https://registry.npmjs.org/ --userconfig=/dev/null --globalconfig=/dev/null --ignore-scripts --no-audit --no-fund --cache "$RUNNER_TEMP/browser-npm"
+          touch "$RUNNER_TEMP/npm-user.rc" "$RUNNER_TEMP/npm-global.rc"
+          npm install --registry=https://registry.npmjs.org/ --userconfig="$RUNNER_TEMP/npm-user.rc" --globalconfig="$RUNNER_TEMP/npm-global.rc" --ignore-scripts --no-audit --no-fund --cache "$RUNNER_TEMP/browser-npm"
           node --check app.mjs
           npm run build
