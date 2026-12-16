@@ -1,0 +1,10 @@
+Run: https://github.com/LuongDucQuyen/blozet-browser-sdk/actions/runs/49745247514
+Result: PASS
+Public npm latest: 1.0.0
+Anonymous tarball GET: HTTP 200, 21930766 bytes
+Tarball SHA-256: e3def0ef0e28a8624a9324ce500069b4758604f613bbe60f1abba8e77c241b75
+Clean install used a fresh cache and no npm token.
+
+verify	Check repository isolation	2026-12-16T07:36:30.3018163Z Clean checkout: 31d690634e08a65cd2a16381a969e2da0480d087
+verify	Install and build Browser sample	2026-12-16T07:36:32.4569249Z Bundle SHA-256 7b12ea7bc3dca9d5697f49b642052235478376f4556a618cb06edea88820fca9
+verify	Install and build Browser sample	2026-12-16T07:36:32.4595395Z @blozet/blozet-browser-sdk@1.0.0: verified 38 files, including 23 assets

@@ -35,6 +35,7 @@ Mở `http://localhost:4321`. Dùng JWT publisher để Start và JWT viewer cho
 đúng Session ID để Join trong tab khác. Workflow cài package từ npmjs.com
 không dùng token và kiểm tra SHA-256 của bundle cùng assets theo manifest.
 
-**Trạng thái phát hành:** metadata npm đã trỏ `latest` tới `1.0.0`.
-Lượt kiểm tra từ checkout sạch `658d4c0` nhận HTTP `404` khi tải tarball
-public, nên chưa xác nhận cài và build. [Log CI](verification/browser-sdk-v1-run-49743048307.log)
+**Nghiệm thu Release V1:** npmjs.com công khai bản `1.0.0` với tag
+`latest`. Workflow cài và build từ checkout sạch `31d6906` không dùng
+token. Bundle và 23 assets khớp SHA-256 trong manifest SDK.
+[Xem log PASS](verification/browser-sdk-v1-run-49745247514.log).
