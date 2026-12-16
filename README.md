@@ -45,3 +45,13 @@ cài được stable `0.5.40`, nhận HTTP `200` khi đọc repo phân phối v�
 `npm run build` và `npm start`. Mở `http://localhost:4321`.
 Dùng JWT publisher để Start. Mở tab khác, dùng JWT viewer cho đúng Session ID để Join.
 Workflow build và xác minh SHA-256 của bundle cùng tài nguyên SDK trong output.
+
+Lượt build **49723648326 PASS** từ checkout sạch `5f8f187`. Workflow dùng
+`GITHUB_TOKEN` của repo phân phối để cài stable `0.5.40` và đọc repo source
+`Blast-live-sdk`, nhận HTTP `404` ở bước đọc source.
+
+Bundle có SHA-256
+`f29287373c119c87a8ae5a3bc4997e3bb17bb81c13b947ce0b0b07d556fcd475`.
+Cả **23 assets** trong output khớp manifest SDK.
+
+[Log build](verification/browser-sdk-0.5.40-sample-run-49723648326.log) · [GitHub Actions](https://github.com/LuongDucQuyen/blozet-browser-sdk/actions/runs/49723648326)
