@@ -28,12 +28,11 @@ jobs:
             echo "$repo HTTP $status"
             if [ "$repo" = blozet-browser-sdk ]; then test "$status" = 200; else test "$status" = 404; fi
           done
-      - name: Install exact stable package
+      - name: Install and build Browser sample
+        working-directory: consumer-smoke
         env:
           NODE_AUTH_TOKEN: ${{ github.token }}
         run: |
-          cd "$(mktemp -d)"
-          printf '%s\n' '@luongducquyen:registry=https://npm.pkg.github.com/' '//npm.pkg.github.com/:_authToken=${NODE_AUTH_TOKEN}' > .npmrc
-          npm init -y >/dev/null
-          npm install --ignore-scripts --no-audit --no-fund --save-exact --prefer-online --cache ./npm-cache @luongducquyen/blozet-live-sdk@0.5.40
-          node -e 'const p = require("./node_modules/@luongducquyen/blozet-live-sdk/package.json"); if (p.version !== "0.5.40") process.exit(1); console.log(p.name + "@" + p.version)'
+          npm install --ignore-scripts --no-audit --no-fund --cache "$RUNNER_TEMP/browser-npm"
+          node --check app.mjs
+          npm run build

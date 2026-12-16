@@ -37,3 +37,11 @@ cài được stable `0.5.40`, nhận HTTP `200` khi đọc repo phân phối v�
 `404` khi đọc repo source `Blast-live-sdk`.
 
 [Log nghiệm thu](verification/browser-sdk-0.5.40-run-49722892577.log) · [GitHub Actions](https://github.com/LuongDucQuyen/blozet-browser-sdk/actions/runs/49722892577)
+
+## App mẫu Browser
+
+`consumer-smoke/` ghim SDK stable `0.5.40`. Từ thư mục đó, nạp
+`NODE_AUTH_TOKEN` có quyền đọc package rồi chạy `npm install`,
+`npm run build` và `npm start`. Mở `http://localhost:4321`.
+Dùng JWT publisher để Start. Mở tab khác, dùng JWT viewer cho đúng Session ID để Join.
+Workflow build và xác minh SHA-256 của bundle cùng tài nguyên SDK trong output.

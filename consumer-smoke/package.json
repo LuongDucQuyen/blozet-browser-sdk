@@ -1,0 +1,12 @@
+{
+  "name": "blozet-browser-consumer-smoke",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "start": "node serve.mjs"
+  },
+  "dependencies": {
+    "@luongducquyen/blozet-live-sdk": "0.5.40"
+  }
+}

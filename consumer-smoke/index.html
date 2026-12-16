@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blozet Browser SDK</title>
+<h1>Blozet Browser SDK</h1>
+<form>
+  <p><label>SDK JWT <input id="token" type="password" autocomplete="off" required></label></p>
+  <p><label>Session ID (khi Join) <input id="session" autocomplete="off"></label></p>
+  <button type="submit" value="start">Start</button>
+  <button type="submit" value="join">Join</button>
+  <button id="end" type="button" disabled>Stop / Leave</button>
+</form>
+<p id="status" role="status"></p>
+<video id="preview" muted autoplay playsinline></video>
+<canvas id="view" hidden></canvas>
+<script type="module" src="./app.mjs"></script>
+</html>
